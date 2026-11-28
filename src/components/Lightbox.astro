@@ -38,9 +38,12 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(255, 255, 255, 0.15);
+    /* The same look as the carousel arrows: a dark fill with a white ring
+       and a shadow, so they stand out on light and dark screenshots. */
+    background: rgba(0, 0, 0, 0.65);
     color: white;
-    border: none;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
     border-radius: 50%;
     width: 2.6em;
     height: 2.6em;
