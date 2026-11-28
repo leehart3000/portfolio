@@ -22,7 +22,10 @@ function unquote(s) {
 
 function readTech(fm) {
   const inline = fm.match(/^tech:\s*\[(.*)\]\s*$/m);
-  if (inline) return inline[1].split(',').map(unquote).filter(Boolean);
+  if (inline) {
+    // Match each quoted item, so a name may itself contain commas.
+    return [...inline[1].matchAll(/"([^"]*)"|'([^']*)'/g)].map((m) => m[1] ?? m[2]).filter(Boolean);
+  }
   const block = fm.match(/^tech:\s*\r?\n((?:[ \t]+-.*\r?\n?)*)/m);
   if (!block) return [];
   return block[1].split(/\r?\n/).map((l) => l.replace(/^\s*-\s*/, '')).map(unquote).filter(Boolean);

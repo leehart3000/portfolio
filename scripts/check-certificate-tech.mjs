@@ -20,7 +20,10 @@ function unquote(s) {
 function readTech(fm) {
   // Inline form: tech: ["A", "B"]
   const inline = fm.match(/^tech:\s*\[(.*)\]\s*$/m);
-  if (inline) return inline[1].split(',').map(unquote).filter(Boolean);
+  if (inline) {
+    // Match each quoted item, so a name may itself contain commas.
+    return [...inline[1].matchAll(/"([^"]*)"|'([^']*)'/g)].map((m) => m[1] ?? m[2]).filter(Boolean);
+  }
   // List form:
   // tech:
   //   - "A"
