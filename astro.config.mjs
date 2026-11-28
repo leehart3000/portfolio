@@ -10,6 +10,8 @@ export default defineConfig({
 		imageService: 'compile',
 	}),
   redirects: {
+    '/cv': '/docs/Lee_Hart_public_CV_Nov2026.pdf',
+    '/docs/Lee_Hart_public_CV_Sep2026.pdf': '/docs/Lee_Hart_public_CV_Nov2026.pdf',
     '/projects/tetraminos': '/projects/codonandon',
     '/tech/application-programming-interface-api': '/tech/api',
     '/tech/javascript-object-notation-json': '/tech/json',
