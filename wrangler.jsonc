@@ -20,6 +20,16 @@
 			"id": "48872dc59e1d478fb0eda3ce928c5594"
 		}
 	],
+	"ratelimits": [
+		{
+			"name": "CONTACT_RATE_LIMITER",
+			"namespace_id": "1001",
+			"simple": {
+				"limit": 3,
+				"period": 60
+			}
+		}
+	],
 	"secrets": {
 		"required": ["RESEND_API_KEY"]
 	}
