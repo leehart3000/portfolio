@@ -13,7 +13,7 @@ summary: "
   "
 tech: ["Artificial Intelligence (AI)", "Generative AI (GenAI)", "prompt engineering", "HTML", "CSS", "JavaScript", "Python", "Flask", "agentic AI", "API", "Beautiful Soup", "Bolt", "Bootstrap", "ChatGPT", "CI/CD", "GitHub Copilot", "Google Gemini", "Gradio", "Hugging Face", "IBM Watson AI Libraries", "IBM watsonx", "Integrated Development Environment (IDE)", "Jupyter Notebook", "LangChain", "Large Language Model (LLM)", "Machine Learning (ML)", "multimodal GenAI", "n8n", "Natural Language Processing (NLP)", "NumPy", "OpenAI API", "pandas", "Responsive Web Design (RWD)", "REST", "Retrieval-Augmented Generation (RAG)", "Speech-to-Text (STT)", "Text-to-Speech (TTS)", "Unified Modeling Language (UML)"]
 completionDate: "29 May 2026"
-duration: "143 hours"
+duration: "141 hours"
 relatedCertificates:
   - name: "Introduction to Software Engineering"
     slug: "ibm-intro-to-software-engineering"

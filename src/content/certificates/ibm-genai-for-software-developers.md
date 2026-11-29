@@ -17,7 +17,7 @@ summary: "
   "
 tech: ["Artificial Intelligence (AI)", "Machine Learning (ML)", "Generative AI (GenAI)", "Large Language Model (LLM)", "prompt engineering", "agentic AI", "Bolt", "ChatGPT", "CI/CD", "GitHub Copilot", "Google Gemini", "multimodal GenAI", "n8n"]
 completionDate: "25 May 2026"
-duration: ""
+duration: "40 hours"
 order: 4
 relatedCertificates:
   - name: "Generative AI: Introduction and Applications"
