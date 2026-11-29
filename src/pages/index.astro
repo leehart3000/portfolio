@@ -9,7 +9,7 @@ const homeButtons = [
   { href: '/employments', icon: '💼', label: 'Employments', color: '#D9E9D9' },
   { href: '/certificates', icon: '📜', label: 'Certificates', color: '#FCEFC7' },
   { href: '/contact', icon: '✉️', label: 'Contact', color: '#F5D9E0' },
-  { href: '/cv', icon: '📄', label: 'CV / Résumé', color: '#E0E0E0' },
+  { href: '/cv', icon: '📄', label: 'CV / Résumé', color: '#E0E0E0', newTab: true },
 ];
 ---
 
@@ -42,7 +42,13 @@ const homeButtons = [
 
 	<nav class="home-buttons">
 		{homeButtons.map((b) => (
-			<a href={b.href} class="home-button" style={`--badge-color: ${b.color}`}>
+			<a
+				href={b.href}
+				class="home-button"
+				style={`--badge-color: ${b.color}`}
+				target={b.newTab ? '_blank' : undefined}
+				rel={b.newTab ? 'noopener noreferrer' : undefined}
+			>
 				<span class="home-button-icon">{b.icon}</span>
 				<span>{b.label}</span>
 			</a>
