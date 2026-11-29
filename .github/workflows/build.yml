@@ -44,3 +44,8 @@ jobs:
 
       - name: Check the script hashes in the security headers
         run: node scripts/check-csp-hashes.mjs
+
+      # Uses the Google Chrome that is already on the runner, so no browser
+      # is downloaded. The preview builds the site again before it starts.
+      - name: Run the smoke tests
+        run: npm test
