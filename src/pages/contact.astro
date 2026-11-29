@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
 ---
 
 <BaseLayout title="Contact">
@@ -35,6 +36,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 					<input type="text" name="website" tabindex="-1" autocomplete="off" />
 				</label>
 			</div>
+			<div id="turnstile" class="turnstile" data-sitekey={PUBLIC_TURNSTILE_SITE_KEY}></div>
 			<button type="submit">Send message</button>
 			<p id="form-error" class="form-error" role="alert"></p>
 			<p id="form-status" role="status"></p>
@@ -47,6 +49,58 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		const errorBox = document.getElementById('form-error');
 		const button = form.querySelector('button[type="submit"]');
 		const GENERIC_ERROR = "Sorry, your message couldn't be sent. Please email me at lee@hartsoft.dev.";
+		const SPAM_CHECK_WAIT = 'Please wait a moment for the spam check to finish, then try again.';
+		const SPAM_CHECK_LOAD_ERROR = "The spam check couldn't load. Please email me at lee@hartsoft.dev.";
+		const SPAM_CHECK_PROBLEM = 'The spam check ran into a problem. Please reload the page and try again.';
+
+		// Turnstile (spam check). A token can only be used once, so the widget
+		// is reset after every attempt.
+		const turnstileBox = document.getElementById('turnstile');
+		let turnstileWidgetId = null;
+		let turnstileToken = '';
+		let turnstileFailedToLoad = false;
+
+		function currentTheme() {
+			return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+		}
+
+		function renderTurnstile() {
+			turnstileToken = '';
+			turnstileWidgetId = window.turnstile.render(turnstileBox, {
+				sitekey: turnstileBox.dataset.sitekey,
+				action: 'contact',
+				size: 'flexible',
+				theme: currentTheme(),
+				callback: (token) => {
+					turnstileToken = token;
+					if (errorBox.textContent === SPAM_CHECK_PROBLEM) errorBox.textContent = '';
+				},
+				'expired-callback': () => { turnstileToken = ''; },
+				'error-callback': () => {
+					turnstileToken = '';
+					errorBox.textContent = SPAM_CHECK_PROBLEM;
+				},
+			});
+		}
+
+		window.onTurnstileLoad = () => {
+			renderTurnstile();
+			// Follow the site's light/dark switch.
+			new MutationObserver(() => {
+				window.turnstile.remove(turnstileWidgetId);
+				renderTurnstile();
+			}).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+		};
+
+		const turnstileScript = document.createElement('script');
+		turnstileScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+		turnstileScript.async = true;
+		turnstileScript.defer = true;
+		turnstileScript.addEventListener('error', () => {
+			turnstileFailedToLoad = true;
+			errorBox.textContent = SPAM_CHECK_LOAD_ERROR;
+		});
+		document.head.appendChild(turnstileScript);
 
 		function clearErrors() {
 			errorBox.textContent = '';
@@ -72,6 +126,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		form.addEventListener('submit', async (event) => {
 			event.preventDefault();
 			clearErrors();
+			if (!turnstileToken) {
+				showError(turnstileFailedToLoad ? SPAM_CHECK_LOAD_ERROR : SPAM_CHECK_WAIT);
+				return;
+			}
 			status.textContent = 'Sending…';
 			button.disabled = true;
 
@@ -81,6 +139,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 				email: formData.get('email'),
 				message: formData.get('message'),
 				website: formData.get('website'),
+				turnstileToken,
 			};
 
 			try {
@@ -111,6 +170,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 				showError('Network error — please try again.');
 			} finally {
 				button.disabled = false;
+				// The token has been used (or rejected), so get a fresh one.
+				if (window.turnstile && turnstileWidgetId !== null) {
+					turnstileToken = '';
+					window.turnstile.reset(turnstileWidgetId);
+				}
 			}
 		});
 	</script>
@@ -138,6 +202,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			border-radius: 4px;
 			background: var(--color-bg);
 			color: var(--color-text);
+		}
+		/* Reserves the widget's height so the form doesn't jump when it loads. */
+		.turnstile {
+			min-height: 65px;
 		}
 		input[aria-invalid="true"] {
 			border-color: var(--color-hart);

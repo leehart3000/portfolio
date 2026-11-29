@@ -31,6 +31,6 @@
 		}
 	],
 	"secrets": {
-		"required": ["RESEND_API_KEY"]
+		"required": ["RESEND_API_KEY", "TURNSTILE_SECRET_KEY"]
 	}
 }
