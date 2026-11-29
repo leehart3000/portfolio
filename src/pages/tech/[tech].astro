@@ -39,7 +39,7 @@ const description = techEntry?.data.description ?? 'A technology used across one
 const url = techEntry?.data.url;
 ---
 
-<BaseLayout title={`${techName}`}>
+<BaseLayout title={`${techName}`} description={description}>
   <Breadcrumb parentLabel="Tech" parentHref="/tech" current={techName} />
   <h1>{techName}</h1>
   <div class="tech-intro">

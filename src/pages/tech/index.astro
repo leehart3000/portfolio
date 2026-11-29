@@ -65,7 +65,10 @@ const categories = [...groups.keys()]
   }));
 ---
 
-<BaseLayout title="Tech">
+<BaseLayout
+  title="Tech"
+  description="The languages, frameworks and tools used across Lee Hart's projects, employments and certificates."
+>
   <nav class="category-chips" aria-label="Jump to a tech category">
     {featuredTech.length > 0 && (
       <a href="#featured" class="category-chip" style="--chip-color: #FCEFC7">
