@@ -6,6 +6,7 @@ import { unified } from '@astrojs/markdown-remark';
 
 // https://astro.build/config
 export default defineConfig({
+	site: 'https://hartsoft.dev',
 	adapter: cloudflare({
 		imageService: 'compile',
 	}),

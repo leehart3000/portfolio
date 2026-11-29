@@ -5,11 +5,21 @@ import LogoMark from '../components/LogoMark.astro';
 interface Props {
 	title?: string;
 	description?: string;
+	// Keep the page out of search results (used by the 404 page).
+	noindex?: boolean;
+	// Set to false for a page that has no canonical address.
+	canonical?: boolean;
 }
 const {
 	title,
 	description = 'Lee Hart’s software development: projects, technologies, employments, certificates.',
+	noindex = false,
+	canonical = true,
 } = Astro.props;
+// Pages are served with a trailing slash (/projects redirects to /projects/),
+// so that is the address to declare.
+const canonicalPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalUrl = canonical ? new URL(canonicalPath, Astro.site).href : undefined;
 const fullTitle = title ? `${title} | Lee Hart` : 'Lee Hart | Software Development';
 const year = new Date().getFullYear();
 const orcidUrl = 'https://orcid.org/0000-0002-6473-0964';
@@ -23,6 +33,8 @@ const orcidUrl = 'https://orcid.org/0000-0002-6473-0964';
 		<meta name="generator" content={Astro.generator} />
 		<title>{fullTitle}</title>
     <meta name="description" content={description} />
+		{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+		{noindex && <meta name="robots" content="noindex" />}
 		<script is:inline>
 			// Applied before paint to avoid a flash of the wrong theme.
 			const saved = localStorage.getItem('theme');

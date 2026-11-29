@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import { slugify } from '../../lib/slugify';
+import { getAllTechNames } from '../../lib/tech-names';
 import ProjectCard from '../../components/ProjectCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmploymentCard from '../../components/EmploymentCard.astro';
@@ -12,12 +13,9 @@ export async function getStaticPaths() {
   const allEmployments = await getCollection('employments');
   const allCertificates = await getCollection('certificates');
 
-  const techNames = new Set<string>();
-  allProjects.forEach((p) => p.data.tech.forEach((t) => techNames.add(t)));
-  allEmployments.forEach((e) => e.data.tech.forEach((t) => techNames.add(t)));
-  allCertificates.forEach((c) => c.data.tech.forEach((t) => techNames.add(t)));
+  const techNames = await getAllTechNames();
 
-  return Array.from(techNames).map((techName) => {
+  return techNames.map((techName) => {
     const matchingProjects = allProjects
       .filter((p) => p.data.tech.includes(techName))
       .sort((a, b) => a.data.order - b.data.order);
