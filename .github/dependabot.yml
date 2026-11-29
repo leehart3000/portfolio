@@ -9,9 +9,14 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+    # Wait a week after a release before suggesting it, so a bad or
+    # compromised release is usually caught and pulled first. Security
+    # updates are not delayed.
+    cooldown:
+      default-days: 7
     ignore:
-      # astro 7 + @astrojs/cloudflare 14 is a known broken pair.
-      # Stay on astro 6.x and adapter 13.x until we've checked an upgrade by hand.
+      # Major versions of Astro and its Cloudflare adapter need checking by
+      # hand, and upgrading together: they are pinned to exact versions.
       - dependency-name: "astro"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@astrojs/cloudflare"
@@ -22,3 +27,5 @@ updates:
     schedule:
       interval: "monthly"
       timezone: "Europe/London"
+    cooldown:
+      default-days: 7
