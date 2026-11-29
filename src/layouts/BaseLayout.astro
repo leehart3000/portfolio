@@ -1,5 +1,4 @@
 ---
-import CookieConsent from '../components/CookieConsent.astro';
 import Lightbox from '../components/Lightbox.astro';
 import LogoMark from '../components/LogoMark.astro';
 
@@ -30,10 +29,11 @@ const orcidUrl = 'https://orcid.org/0000-0002-6473-0964';
 			const theme = saved ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 			document.documentElement.setAttribute('data-theme', theme);
 		</script>
+		{import.meta.env.PROD && (
+			<script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9a90b69f85b2434384791439f4eefec4"}'></script>
+		)}
 	</head>
 	<body>
-		<CookieConsent />
-
 		<header class="site-header">
 			<a href="/" class="brand">
 				<LogoMark class="header-logo" />
@@ -103,6 +103,26 @@ const orcidUrl = 'https://orcid.org/0000-0002-6473-0964';
 				localStorage.setItem('theme', next);
 				updateToggleLabel(next);
 			});
+		</script>
+		<script>
+			// One-off tidy-up for returning visitors. The site used to keep a
+			// cookie choice on the device and Google Analytics cookies. Neither
+			// is used now. Remove this script after November 2028, when the
+			// longest-lived of those cookies (2 years) will have expired anyway.
+			localStorage.removeItem('cookie-consent');
+			const host = location.hostname;
+			const domains = ['', host, '.' + host.replace(/^www\./, '')];
+			const oldNames = document.cookie
+				.split(';')
+				.map((cookie) => cookie.split('=')[0].trim())
+				.filter((name) => name === '_ga' || name.startsWith('_ga_'));
+			for (const name of oldNames) {
+				for (const domain of domains) {
+					document.cookie =
+						`${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/` +
+						(domain ? `; domain=${domain}` : '');
+				}
+			}
 		</script>
     <Lightbox />
 	</body>

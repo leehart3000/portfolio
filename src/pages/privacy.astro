@@ -55,27 +55,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <h2>Analytics</h2>
   <p>
-    If you accept the cookie banner, this site uses Google Analytics to
-    understand how visitors use it, for example which pages are viewed and
-    roughly how much traffic the site receives. Google Analytics sets cookies
-    (named <code>_ga</code> and <code>_ga_</code> followed by an ID) and
-    doesn't store IP addresses. Its data is kept for 2 months. The lawful
-    basis is your consent.
+    This site uses Cloudflare Web Analytics to understand how visitors use
+    it, for example which pages are viewed and roughly how much traffic the
+    site receives. It sets no cookies and uses no local storage, so it stores
+    nothing on your device.
   </p>
   <p>
-    If you decline, or don't choose, no analytics cookies are set and nothing
-    is sent to Google Analytics.
-  </p>
-  <p>
-    <button id="cookie-reset" type="button">Change your cookie choice</button>
-    <span id="cookie-reset-status" role="status"></span>
+    It collects the page address, the page you came from, how quickly the
+    page loaded, and your browser, device type and country, taken from your
+    request. It doesn't build a profile of you or follow you from site to
+    site, and I don't see or keep your IP address through it. The lawful
+    basis is my legitimate interest in knowing how the site is used and
+    keeping it working well.
   </p>
 
   <h2>Other data</h2>
   <ul>
     <li>
-      Your browser stores your theme (light or dark) and your cookie choice
-      on your own device. They are never sent to me or anyone else.
+      Your browser stores your theme (light or dark) on your own device. It
+      is never sent to me or anyone else.
     </li>
     <li>
       Like any website host, Cloudflare processes your IP address and basic
@@ -86,9 +84,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <h2>Who your data is shared with</h2>
   <p>
     Only the services named above, which process it on my behalf: Cloudflare
-    (hosting, storage and spam protection), Resend (email delivery) and,
-    if you consent, Google (analytics). Some of them are based in the United
-    States, and transfer data there under safeguards recognised by UK law,
+    (hosting, storage, spam protection and analytics) and Resend (email
+    delivery). Both are based in the United States, and transfer data there
+    under safeguards recognised by UK law,
     such as the UK Extension to the EU-US Data Privacy Framework or standard
     contractual clauses. I don't sell your data or share it with anyone else.
   </p>
@@ -97,8 +95,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <p>
     Under UK data protection law, you can ask to see the personal data I
     hold about you, and to have it corrected or deleted. You can also object
-    to how I use it, ask me to restrict it, ask for a copy to take elsewhere,
-    and withdraw your consent to analytics at any time. Email
+    to how I use it (including for analytics), ask me to restrict it, and
+    ask for a copy to take elsewhere. Email
     {' '}<a href="mailto:privacy@hartsoft.dev">privacy@hartsoft.dev</a> and I'll
     reply within one month.
   </p>
@@ -120,53 +118,4 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     opacity: 0.8;
     font-size: 0.9em;
   }
-  #cookie-reset {
-    font: inherit;
-    padding: 0.4em 0.9em;
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    background: var(--color-bg-header);
-    color: inherit;
-    cursor: pointer;
-  }
-  #cookie-reset-status {
-    margin-left: 0.6em;
-  }
 </style>
-
-<script>
-  // Forget the saved cookie choice, stop Google Analytics on this page, and
-  // remove its cookies, then reload so the banner asks again. Analytics must
-  // be stopped first, or it writes its session cookie (_ga_<ID>) straight
-  // back before the page reloads.
-  document.getElementById('cookie-reset')?.addEventListener('click', () => {
-    localStorage.removeItem('cookie-consent');
-
-    const names = document.cookie
-      .split(';')
-      .map((cookie) => cookie.split('=')[0].trim())
-      .filter((name) => name === '_ga' || name.startsWith('_ga_'));
-
-    // Google's documented opt-out switch: window['ga-disable-G-XXXX'] = true.
-    // The ID comes from the session cookie's name (_ga_XXXX).
-    for (const name of names) {
-      if (name.startsWith('_ga_')) {
-        (window as unknown as Record<string, boolean>)[`ga-disable-G-${name.slice(4)}`] = true;
-      }
-    }
-
-    const host = location.hostname;
-    const domains = ['', host, '.' + host.replace(/^www\./, '')];
-    for (const name of names) {
-      for (const domain of domains) {
-        document.cookie =
-          `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/` +
-          (domain ? `; domain=${domain}` : '');
-      }
-    }
-
-    const status = document.getElementById('cookie-reset-status');
-    if (status) status.textContent = 'Your choice has been cleared. Reloading…';
-    location.reload();
-  });
-</script>
