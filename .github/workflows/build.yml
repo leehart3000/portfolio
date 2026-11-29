@@ -30,3 +30,6 @@ jobs:
 
       - name: Build the site
         run: npm run build
+
+      - name: Check the script hashes in the security headers
+        run: node scripts/check-csp-hashes.mjs

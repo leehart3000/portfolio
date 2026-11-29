@@ -38,6 +38,10 @@ function json(status: number, body: unknown, headers: Record<string, string> = {
 		headers: {
 			'Content-Type': 'application/json',
 			'Cache-Control': 'no-store',
+			// This route is served by the Worker, so the _headers file doesn't
+			// apply. These replies are data, never pages.
+			'X-Content-Type-Options': 'nosniff',
+			'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
 			...headers,
 		},
 	});
