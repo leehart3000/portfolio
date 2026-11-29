@@ -5,7 +5,7 @@ provider: "Coursera"
 providerUrl: "https://www.coursera.org/"
 url: "https://coursera.org/share/3849e4de23ae4e8aeb94d577660391ca"
 summary: "
-  I learnt how to design optimized AI systems by selecting and combining appropriate agentic frameworks and architectural patterns. 
+  I learnt how to design optimised AI systems by selecting and combining appropriate agentic frameworks and architectural patterns. 
 
   I learnt how to implement AI workflow patterns using agentic design principles and LangGraph. 
 
