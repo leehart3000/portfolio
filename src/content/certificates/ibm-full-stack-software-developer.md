@@ -13,7 +13,7 @@ summary: "
   "
 tech: ["CI/CD", "Git", "JavaScript", "Django ORM", "GitHub", "HTML", "CSS", "React", "Bootstrap", "Express", "Node.js", "Python", "Django", "Docker", "Kubernetes", "microservices", "serverless", "cloud computing", "Flask", "SQL", "Istio", "OpenShift", "containers", "agentic AI", "API", "Artificial Intelligence (AI)", "AWS", "Beautiful Soup", "Bolt", "ChatGPT", "DevOps", "ES6", "Generative AI (GenAI)", "GitHub Copilot", "Google Cloud Platform (GCP)", "Google Gemini", "IBM Cloud", "IBM Code Engine", "IBM Watson AI Libraries", "Integrated Development Environment (IDE)", "JSX", "Jupyter Notebook", "Microsoft Azure", "n8n", "npm", "NumPy", "pandas", "Postman", "React Redux", "Responsive Web Design (RWD)", "REST", "Swagger UI", "Unified Modeling Language (UML)", "YAML"]
 completionDate: "16 May 2026"
-duration: "219 hours"
+duration: "218 hours"
 order: 1
 relatedCertificates:
   - name: "Introduction to Software Engineering"
