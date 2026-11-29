@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import { slugify } from '../../lib/slugify';
+import { getAllTechNames } from '../../lib/tech-names';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { techColors, defaultTechColor } from '../../data/tech-colors';
 import { techCategoryColors } from '../../data/tech-category-colors';
@@ -13,13 +14,10 @@ const allProjects = await getCollection('projects');
 const allEmployments = await getCollection('employments');
 const allCertificates = await getCollection('certificates');
 
-const techNames = new Set<string>();
-allProjects.forEach((p) => p.data.tech.forEach((t) => techNames.add(t)));
-allEmployments.forEach((e) => e.data.tech.forEach((t) => techNames.add(t)));
-allCertificates.forEach((c) => c.data.tech.forEach((t) => techNames.add(t)));
+const techNames = await getAllTechNames();
 
 const techList = await Promise.all(
-  Array.from(techNames).map(async (name) => {
+  techNames.map(async (name) => {
     const entry = await getEntry('tech', slugify(name));
     const category = entry?.data.category ?? null;
     return {
