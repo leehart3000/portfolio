@@ -154,7 +154,7 @@ export const captures = {
     { file: 'statinfer-t-test-demo.jpg', url: 'https://statinfer.vercel.app/t-test' },
     {
       file: 'statinfer-correlation-test-demo.jpg',
-      url: 'https://statinfer.vercel.app/correlation-test',
+      url: 'https://statinfer.vercel.app/correlation-test#demo-data',
     },
   ],
 
