@@ -1,6 +1,7 @@
 ---
 import { techColors, defaultTechColor } from '../data/tech-colors';
 import { slugify } from '../lib/slugify';
+import { projectHasPage } from '../lib/projects';
 import Carousel from './Carousel.astro';
 import { statusMeta } from '../data/status-meta';
 import { getTechCategoryMap } from '../lib/tech-categories';
@@ -24,7 +25,8 @@ const packageLabel = !packageUrl
     : packageUrl.includes('npmjs.com')
       ? 'npm package'
       : 'Package';
-const hasBody = (project.body ?? '').trim().length > 0;
+// Only link to the project's page when it has one.
+const hasPage = projectHasPage(project);
 const screenshots = project.data.screenshots ?? [];
 const hasScreenshots = screenshots.length > 0;
 const fullSizeSrcs = await Promise.all(
@@ -56,14 +58,14 @@ function resolveTechColor(t: string): string {
         </>
       )}
       <h3>
-        {linkTitle ? (
+        {linkTitle && hasPage ? (
           <a href={detailHref}>{project.data.title}</a>
         ) : (
           project.data.title
         )}
       </h3>
     </div>
-    {linkTitle && (hasBody || hasScreenshots) && (
+    {linkTitle && hasPage && (
       <a href={detailHref} class="more-info-link">
         <span class="info-icon">i</span>
         <span class="more-info-text">More about this project</span>
@@ -99,7 +101,7 @@ function resolveTechColor(t: string): string {
   )}
 
 <p class="links-line">
-    {linkTitle && (hasBody || hasScreenshots) && (
+    {linkTitle && hasPage && (
       <>→&nbsp;<a href={detailHref}>Learn more about {project.data.title}</a><br /></>
     )}
     {project.data.liveUrl && (

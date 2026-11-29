@@ -3,9 +3,10 @@ import { getCollection, render } from 'astro:content';
 import ProjectCard from '../../components/ProjectCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import { projectHasPage } from '../../lib/projects';
 
 export async function getStaticPaths() {
-  const allProjects = await getCollection('projects');
+  const allProjects = (await getCollection('projects')).filter(projectHasPage);
   return allProjects.map((project) => ({
     params: { id: project.id },
     props: { project },
@@ -17,7 +18,7 @@ const { Content } = await render(project);
 const hasBody = (project.body ?? '').trim().length > 0;
 ---
 
-<BaseLayout title={`${project.data.title}`}>
+<BaseLayout title={`${project.data.title}`} description={project.data.summary}>
   <Breadcrumb parentLabel="Projects" parentHref="/projects" current={project.data.title} />
   <ProjectCard project={project} />
   {hasBody && (

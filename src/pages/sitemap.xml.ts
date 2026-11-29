@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { statusMeta } from '../data/status-meta';
+import { projectHasPage } from '../lib/projects';
 import { slugify } from '../lib/slugify';
 import { getAllTechNames } from '../lib/tech-names';
 
@@ -35,7 +36,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const paths = [
     ...staticPaths,
-    ...projects.map((p) => `/projects/${p.id}`),
+    ...projects.filter(projectHasPage).map((p) => `/projects/${p.id}`),
     ...employments.map((e) => `/employments/${e.id}`),
     ...Object.keys(statusMeta).map((s) => `/project-statuses/${s}`),
     ...techNames.map((t) => `/tech/${slugify(t)}`),

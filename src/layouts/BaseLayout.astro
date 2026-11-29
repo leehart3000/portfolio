@@ -20,6 +20,9 @@ const {
 // so that is the address to declare.
 const canonicalPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonicalUrl = canonical ? new URL(canonicalPath, Astro.site).href : undefined;
+const siteName = 'HartSoft.Dev';
+const imageUrl = new URL('/og-image.png', Astro.site).href;
+const imageAlt = 'The HartSoft.Dev logo mark and wordmark';
 const fullTitle = title ? `${title} | Lee Hart` : 'Lee Hart | Software Development';
 const year = new Date().getFullYear();
 const orcidUrl = 'https://orcid.org/0000-0002-6473-0964';
@@ -35,6 +38,20 @@ const orcidUrl = 'https://orcid.org/0000-0002-6473-0964';
     <meta name="description" content={description} />
 		{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 		{noindex && <meta name="robots" content="noindex" />}
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={siteName} />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={imageAlt} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={fullTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageUrl} />
+		<meta name="twitter:image:alt" content={imageAlt} />
 		<script is:inline>
 			// Applied before paint to avoid a flash of the wrong theme.
 			const saved = localStorage.getItem('theme');
