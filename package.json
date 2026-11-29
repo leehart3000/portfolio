@@ -12,7 +12,8 @@
     "astro": "astro",
     "generate-types": "wrangler types",
     "deploy": "npm run build && wrangler deploy",
-    "test": "playwright test"
+    "test": "playwright test",
+    "screenshots": "node scripts/screenshots/take.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.4.9",
