@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import rehypeExternalLinks from 'rehype-external-links';
 import { unified } from '@astrojs/markdown-remark';
@@ -23,6 +23,18 @@ export default defineConfig({
         [rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }],
       ],
     }),
+  },
+  env: {
+    schema: {
+      // The Turnstile site key is public. The default is Cloudflare's
+      // "always passes" test key, so local builds work without setup.
+      // Production sets the real key as a Workers Builds build variable.
+      PUBLIC_TURNSTILE_SITE_KEY: envField.string({
+        context: 'client',
+        access: 'public',
+        default: '1x00000000000000000000AA',
+      }),
+    },
   },
   // Astro 7 changed the default to 'jsx', which can remove spaces between
   // inline elements; keep Astro 6's behaviour.

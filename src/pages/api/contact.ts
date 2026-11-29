@@ -11,6 +11,14 @@ const MAX_NAME_LENGTH = 100;
 const MAX_EMAIL_LENGTH = 254;
 const MAX_MESSAGE_LENGTH = 5000;
 const MAX_STORED_ERROR_LENGTH = 500;
+const MAX_TURNSTILE_TOKEN_LENGTH = 2048;
+
+const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+const TURNSTILE_TIMEOUT_MS = 5000;
+
+const TURNSTILE_FAILED_ERROR = "The spam check didn't pass. Please try again.";
+const TURNSTILE_UNAVAILABLE_ERROR =
+	"The spam check isn't available right now. Please try again later, or email me at lee@hartsoft.dev.";
 
 const GENERIC_ERROR =
 	"Sorry, your message couldn't be sent. Please email me at lee@hartsoft.dev.";
@@ -37,6 +45,40 @@ function json(status: number, body: unknown, headers: Record<string, string> = {
 
 function fieldError(field: string, error: string): Response {
 	return json(400, { error, field });
+}
+
+type TurnstileResult = 'passed' | 'failed' | 'unavailable';
+
+// Asks Cloudflare whether the token is genuine. Nothing here is logged except
+// fixed error codes, never the token or the visitor's address.
+async function verifyTurnstile(token: string, visitorIp: string | null): Promise<TurnstileResult> {
+	const form = new FormData();
+	form.append('secret', env.TURNSTILE_SECRET_KEY);
+	form.append('response', token);
+	if (visitorIp) form.append('remoteip', visitorIp);
+
+	try {
+		const response = await fetch(TURNSTILE_VERIFY_URL, {
+			method: 'POST',
+			body: form,
+			signal: AbortSignal.timeout(TURNSTILE_TIMEOUT_MS),
+		});
+		if (!response.ok) {
+			console.error('Turnstile verify: HTTP status', response.status);
+			return 'unavailable';
+		}
+		const result = (await response.json()) as { success?: boolean; 'error-codes'?: unknown };
+		if (result.success === true) return 'passed';
+
+		const codes = Array.isArray(result['error-codes'])
+			? result['error-codes'].filter((c): c is string => typeof c === 'string' && /^[a-z-]{1,40}$/.test(c))
+			: [];
+		console.warn('Turnstile verify: failed.', codes.join(',') || 'no error codes');
+		return codes.includes('internal-error') ? 'unavailable' : 'failed';
+	} catch (err) {
+		console.error('Turnstile verify: request failed:', err instanceof Error ? err.name : 'unknown error');
+		return 'unavailable';
+	}
 }
 
 function isValidEmail(email: string): boolean {
@@ -96,7 +138,7 @@ export const POST: APIRoute = async ({ request }) => {
 		const fields = body as Record<string, unknown>;
 
 		// 5. Field validation. Missing fields count as empty; other types are rejected.
-		for (const field of ['name', 'email', 'message', 'website']) {
+		for (const field of ['name', 'email', 'message', 'website', 'turnstileToken']) {
 			if (fields[field] !== undefined && typeof fields[field] !== 'string') {
 				return json(400, { error: GENERIC_ERROR });
 			}
@@ -135,6 +177,19 @@ export const POST: APIRoute = async ({ request }) => {
 		if (((fields.website as string | undefined) ?? '').trim() !== '') {
 			console.warn('Contact form: honeypot filled.');
 			return json(200, { success: true, emailSent: true });
+		}
+
+		// 7. Turnstile: must pass before anything is stored or sent.
+		const turnstileToken = ((fields.turnstileToken as string | undefined) ?? '').trim();
+		if (!turnstileToken || turnstileToken.length > MAX_TURNSTILE_TOKEN_LENGTH) {
+			return json(403, { error: TURNSTILE_FAILED_ERROR });
+		}
+		const turnstile = await verifyTurnstile(turnstileToken, request.headers.get('CF-Connecting-IP'));
+		if (turnstile === 'failed') {
+			return json(403, { error: TURNSTILE_FAILED_ERROR });
+		}
+		if (turnstile === 'unavailable') {
+			return json(503, { error: TURNSTILE_UNAVAILABLE_ERROR });
 		}
 
 		// 8. Store first, so the submission survives even if the email step fails.
