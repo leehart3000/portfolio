@@ -12,7 +12,7 @@
 //
 // An optional second argument sets the output file (default:
 // public/og-image.png). Edit og-image.html first if the logo or the
-// tagline has changed, then run this and commit the new PNG.
+// wordmark has changed, then run this and commit the new PNG.
 
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -38,6 +38,9 @@ const chrome = spawn(
     '--no-sandbox',
     '--disable-gpu',
     '--hide-scrollbars',
+    '--no-first-run',
+    '--disable-background-networking',
+    '--disable-component-update',
     `--remote-debugging-port=${port}`,
     `--user-data-dir=${profileDir}`,
     'about:blank',
@@ -92,5 +95,11 @@ try {
   const exited = new Promise((r) => chrome.once('exit', r));
   chrome.kill();
   await exited;
-  rmSync(profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  try {
+    rmSync(profileDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+  } catch {
+    // The image is already written. A leftover temporary folder is harmless,
+    // and the system clears its temporary folder in time.
+    console.warn(`Note: couldn't remove the temporary folder ${profileDir}.`);
+  }
 }
