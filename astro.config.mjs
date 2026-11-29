@@ -36,6 +36,14 @@ export default defineConfig({
       }),
     },
   },
+  vite: {
+    build: {
+      // Never inline small scripts and stylesheets into the HTML. They are
+      // served from /_astro/ instead, so the Content-Security-Policy in
+      // public/_headers can allow them with 'self' and needs no hashes.
+      assetsInlineLimit: 0,
+    },
+  },
   // Astro 7 changed the default to 'jsx', which can remove spaces between
   // inline elements; keep Astro 6's behaviour.
   compressHTML: true,
