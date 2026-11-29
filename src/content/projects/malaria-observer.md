@@ -20,4 +20,4 @@ The frontend follows the HAT approach: server-rendered Django templates, styled 
 
 The application runs in a Docker container on Google Cloud Run, served by Gunicorn with static files handled by WhiteNoise. Data lives in a serverless PostgreSQL database on Neon, with SQLite used for local development. Container images are stored in Google Artifact Registry, and secrets are kept in Google Secret Manager.
 
-Quality is enforced through GitHub Actions: Ruff for linting and formatting, Mypy for type checking, and Pytest with coverage reported to Codecov. Dependencies are managed with uv, common tasks are scripted with Just, and Dependabot keeps dependencies up to date. Sentry monitors errors in production.
+Quality is enforced through GitHub Actions: Ruff for linting and formatting, Mypy for type checking, and Pytest with coverage reported to Codecov. Dependencies are managed with uv, common tasks are scripted with `just`, and Dependabot keeps dependencies up to date. Sentry monitors errors in production.
