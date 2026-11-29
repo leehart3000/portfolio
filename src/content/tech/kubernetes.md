@@ -1,6 +1,6 @@
 ---
 name: "Kubernetes"
-description: "Kubernetes is an open-source platform for automating the deployment, scaling, and management of containerized applications."
+description: "Kubernetes is an open-source platform for automating the deployment, scaling, and management of containerised applications."
 url: "https://kubernetes.io/"
 category: "Cloud & Infrastructure"
 ---

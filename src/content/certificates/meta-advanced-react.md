@@ -7,7 +7,7 @@ url: "https://coursera.org/share/5a85588fb6cef1d0bedb850a1b69eaa3"
 summary: "
   I learnt how to create robust and reusable components with advanced techniques. 
 
-  I learnt different patterns to reuse common behavior. 
+  I learnt different patterns to reuse common behaviour. 
 
   I learnt how to interact with a remote server and fetch and post data via an API. 
 

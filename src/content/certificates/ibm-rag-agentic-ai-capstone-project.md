@@ -9,7 +9,7 @@ summary: "
 
   I learnt how to transform unstructured text and multimodal data into structured JSON formats, using LLMs to drive data-driven decision-making.
 
-  I learnt how to architect multimodal vector databases and multi-agent systems to coordinate specialized agents for high-accuracy recommendations.
+  I learnt how to architect multimodal vector databases and multi-agent systems to coordinate specialised agents for high-accuracy recommendations.
 
   I learnt how to integrate complex AI ecosystems using MCP, configuring servers and clients to build, validate and scale tool-augmented agents.
   "

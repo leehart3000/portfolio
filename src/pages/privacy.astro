@@ -4,32 +4,169 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout title="Privacy Policy">
   <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: 29 November 2026</p>
 
-  <h2>Analytics</h2>
   <p>
-    This site uses Google Analytics to understand how visitors use it —
-    for example, which pages are viewed and roughly how much traffic the
-    site receives. This only happens if you accept the cookie banner
-    shown on your first visit. If you decline, no analytics cookies are
-    set and no data is sent to Google Analytics.
+    This policy explains what personal data hartsoft.dev collects, why, who
+    it is shared with, how long it is kept, and your rights. I've kept it
+    short, because the site collects very little.
   </p>
+
+  <h2>Who is responsible</h2>
   <p>
-    You can change your choice at any time by clearing your browser's
-    cookies/site data for this domain and reloading the page, which will
-    show the banner again.
+    Lee Hart is the controller of the personal data described here. You can
+    contact me about this policy, or about your data, at
+    {' '}<a href="mailto:privacy@hartsoft.dev">privacy@hartsoft.dev</a>.
   </p>
 
   <h2>Contact form</h2>
   <p>
-    If you use the contact form, the information you submit (name, email
-    address, and message) is stored securely and used only to respond to
-    your enquiry. It is not shared with third parties or used for
-    marketing.
+    If you send a message with the contact form, I receive your name, email
+    address and message. I use them only to read and reply to your enquiry,
+    and never for marketing. The lawful basis is my legitimate interest in
+    responding to people who contact me.
+  </p>
+  <ul>
+    <li>
+      Your message is stored by Cloudflare, which hosts this site, as a backup
+      in case the email doesn't arrive. The stored copy is deleted
+      automatically after 90 days.
+    </li>
+    <li>
+      It is sent to my inbox by Resend, an email delivery service. Resend
+      keeps a record of sent emails for a limited time, under its own policy.
+    </li>
+    <li>
+      Emails in my inbox are kept for as long as I need them to deal with your
+      enquiry and any follow-up, then deleted.
+    </li>
+  </ul>
+
+  <h2>Spam protection</h2>
+  <p>
+    The contact page uses Cloudflare Turnstile to check that a message is
+    sent by a person rather than a bot. Turnstile looks at information about
+    your browser and your visit, including your IP address, and doesn't use
+    cookies for advertising. The form also limits how many messages one
+    visitor can send in a minute, which uses your IP address briefly and
+    doesn't store it. The lawful basis is my legitimate interest in keeping
+    the form working and free of abuse.
   </p>
 
-  <h2>Contact</h2>
+  <h2>Analytics</h2>
   <p>
-    Questions about this policy can be sent to
-    {' '}<a href="mailto:privacy@hartsoft.dev">privacy@hartsoft.dev</a>.
+    If you accept the cookie banner, this site uses Google Analytics to
+    understand how visitors use it, for example which pages are viewed and
+    roughly how much traffic the site receives. Google Analytics sets cookies
+    (named <code>_ga</code> and <code>_ga_</code> followed by an ID) and
+    doesn't store IP addresses. Its data is kept for 2 months. The lawful
+    basis is your consent.
+  </p>
+  <p>
+    If you decline, or don't choose, no analytics cookies are set and nothing
+    is sent to Google Analytics.
+  </p>
+  <p>
+    <button id="cookie-reset" type="button">Change your cookie choice</button>
+    <span id="cookie-reset-status" role="status"></span>
+  </p>
+
+  <h2>Other data</h2>
+  <ul>
+    <li>
+      Your browser stores your theme (light or dark) and your cookie choice
+      on your own device. They are never sent to me or anyone else.
+    </li>
+    <li>
+      Like any website host, Cloudflare processes your IP address and basic
+      request details to deliver the site and protect it from attacks.
+    </li>
+  </ul>
+
+  <h2>Who your data is shared with</h2>
+  <p>
+    Only the services named above, which process it on my behalf: Cloudflare
+    (hosting, storage and spam protection), Resend (email delivery) and,
+    if you consent, Google (analytics). Some of them are based in the United
+    States, and transfer data there under safeguards recognised by UK law,
+    such as the UK Extension to the EU-US Data Privacy Framework or standard
+    contractual clauses. I don't sell your data or share it with anyone else.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    Under UK data protection law, you can ask to see the personal data I
+    hold about you, and to have it corrected or deleted. You can also object
+    to how I use it, ask me to restrict it, ask for a copy to take elsewhere,
+    and withdraw your consent to analytics at any time. Email
+    {' '}<a href="mailto:privacy@hartsoft.dev">privacy@hartsoft.dev</a> and I'll
+    reply within one month.
+  </p>
+  <p>
+    If you're unhappy with how I've handled your data, you can complain to
+    the Information Commissioner's Office (ICO) at
+    {' '}<a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    If this policy changes, I'll update it here and change the date at the
+    top.
   </p>
 </BaseLayout>
+
+<style>
+  .updated {
+    opacity: 0.8;
+    font-size: 0.9em;
+  }
+  #cookie-reset {
+    font: inherit;
+    padding: 0.4em 0.9em;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-bg-header);
+    color: inherit;
+    cursor: pointer;
+  }
+  #cookie-reset-status {
+    margin-left: 0.6em;
+  }
+</style>
+
+<script>
+  // Forget the saved cookie choice, stop Google Analytics on this page, and
+  // remove its cookies, then reload so the banner asks again. Analytics must
+  // be stopped first, or it writes its session cookie (_ga_<ID>) straight
+  // back before the page reloads.
+  document.getElementById('cookie-reset')?.addEventListener('click', () => {
+    localStorage.removeItem('cookie-consent');
+
+    const names = document.cookie
+      .split(';')
+      .map((cookie) => cookie.split('=')[0].trim())
+      .filter((name) => name === '_ga' || name.startsWith('_ga_'));
+
+    // Google's documented opt-out switch: window['ga-disable-G-XXXX'] = true.
+    // The ID comes from the session cookie's name (_ga_XXXX).
+    for (const name of names) {
+      if (name.startsWith('_ga_')) {
+        (window as unknown as Record<string, boolean>)[`ga-disable-G-${name.slice(4)}`] = true;
+      }
+    }
+
+    const host = location.hostname;
+    const domains = ['', host, '.' + host.replace(/^www\./, '')];
+    for (const name of names) {
+      for (const domain of domains) {
+        document.cookie =
+          `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/` +
+          (domain ? `; domain=${domain}` : '');
+      }
+    }
+
+    const status = document.getElementById('cookie-reset-status');
+    if (status) status.textContent = 'Your choice has been cleared. Reloading…';
+    location.reload();
+  });
+</script>

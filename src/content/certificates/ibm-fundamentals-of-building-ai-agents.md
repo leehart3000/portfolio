@@ -9,7 +9,7 @@ summary: "
 
   I learnt how to implement tool calling and chaining to create structured AI workflows. 
 
-  I learnt how to utilize built-in LangChain agents to analyze data, generate visualizations and execute database queries. 
+  I learnt how to utilise built-in LangChain agents to analyse data, generate visualisations and execute database queries. 
 
   I learnt how to apply best practices in prompt engineering and tool calling to enhance AI agent performance. 
   "
