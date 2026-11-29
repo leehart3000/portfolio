@@ -1,0 +1,20 @@
+Note (Nov 2026): deliberately kept off the site, by giving this file a .txt
+extension so the content loader skips it. DataCamp's records no longer list
+this course: it seems to have been replaced by "Joining Data with pandas"
+while I was part way through the Associate Data Scientist track, so I
+completed both. The statement of accomplishment below still exists, and the
+course stays on my CV. To show it again, delete this note and rename the
+file to .md. It would then be the only DataCamp course without a parent
+track.
+
+---
+name: "Merging DataFrames with pandas"
+type: "Course Completed"
+provider: "DataCamp"
+providerUrl: "https://www.datacamp.com/"
+url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/ba9f938e7013cfe8ead6b34329815360a129c1ad"
+summary: "I learned how to read data from several files into DataFrames, then concatenate, join and merge them with pandas."
+tech: ["Python", "pandas"]
+completionDate: "29 Jul 2020"
+duration: "4 hours"
+---
