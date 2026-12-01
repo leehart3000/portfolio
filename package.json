@@ -23,6 +23,6 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
-    "wrangler": "^4.166.0"
+    "wrangler": "^4.167.0"
   }
 }
